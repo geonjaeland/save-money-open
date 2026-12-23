@@ -32,8 +32,8 @@ h2{font-size:clamp(26px,3.4vw,34px);line-height:1.3;margin:0 0 28px;letter-spaci
 .shots img+img{margin-top:56px}
 section{padding-block:64px}
 ol{list-style:none;margin:0;padding:0;counter-reset:s}
-ol li{counter-increment:s;display:grid;grid-template-columns:48px minmax(0,1fr);gap:18px;padding-block:20px;border-top:1px solid #e6e4f0}
-ol li::before{content:counter(s);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#ffe3ec;color:#a33a5d;font-weight:700;font-size:19px}
+main ol li{counter-increment:s;display:grid;grid-template-columns:48px minmax(0,1fr);gap:18px;padding-block:20px;border-top:1px solid #e6e4f0}
+main ol li::before{content:counter(s);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#ffe3ec;color:#a33a5d;font-weight:700;font-size:19px}
 h3{margin:0 0 4px;font-size:19px}li p{margin:0;color:var(--sub)}
 .safe{background:#f1f5ff}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px 40px}
@@ -43,6 +43,30 @@ summary{cursor:pointer;font-weight:700;padding-block:12px}details p{margin:0 0 1
 .end{background:linear-gradient(135deg,#fbe6f0,#e9e2ff);text-align:center}
 footer{padding-block:28px;color:var(--sub);font-size:15px;text-align:center}a{color:var(--blue)}
 @media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr);gap:0;padding-top:28px}.hero .text{padding-bottom:36px}.shots{height:340px}.shots img{width:220px;height:440px}.btn{width:100%;justify-content:center}section{padding-block:48px}}
+dialog{width:min(860px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;border:0;border-radius:22px;color:var(--ink);background:#fff;box-shadow:0 24px 80px #2b2a3a55;overflow:hidden}
+dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#2b2a3a80}
+.g-head{display:flex;align-items:center;gap:12px;padding:16px 20px 12px}.g-head b{flex:1;font-size:18px}
+.x{width:44px;height:44px;border:0;border-radius:50%;background:#f0eff7;color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
+.bar{display:flex;gap:6px;padding:0 20px 14px;border-bottom:1px solid #e6e4f0}
+.bar button{flex:1;height:44px;border:0;background:none;padding:0;cursor:pointer;font-family:inherit;font-weight:600;font-size:14px;line-height:1;color:var(--sub)}
+.bar button::before{content:"";display:block;height:6px;border-radius:3px;background:#e6e4f0;margin-bottom:10px}
+.bar button.done::before{background:#f5a9bf}.bar button[aria-current]::before{background:#a33a5d}.bar button[aria-current]{color:var(--ink)}
+.g-body{overflow-y:auto;flex:1;padding:24px 20px}
+.step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:28px;align-items:start}.step[hidden]{display:none}
+.step h3{font-size:25px;line-height:1.3;margin:0 0 10px}.step>div>p{margin:0 0 16px;color:var(--sub)}
+.step ul{margin:0 0 18px;padding-left:22px}.step li{padding-block:4px;margin:0}
+.tip{background:#f1f5ff;border-radius:12px;padding:12px 16px;font-size:15.5px;margin:0 0 12px!important;color:var(--ink)!important}.tip.warn{background:#ffe9ef}
+.mock{border:1px solid #dcd9ea;border-radius:14px;background:#faf9fd;padding:18px;font-size:14px;line-height:1.4}
+.mock i{display:block;font-style:normal;color:var(--sub);margin-bottom:12px;text-align:center}
+.mock span{display:block;border:1px solid #dcd9ea;background:#fff;border-radius:8px;padding:10px 12px;margin-top:8px}
+.mock .hit{background:#24292f;color:#fff;border-color:#24292f;text-align:center;font-weight:700;outline:3px solid #f5a9bf;outline-offset:3px;margin-top:14px}
+.mock .pick{border:2px solid #a33a5d;font-weight:700}
+.g-foot{display:flex;gap:10px;justify-content:space-between;padding:14px 20px;border-top:1px solid #e6e4f0}
+.g-foot button{min-height:48px;padding:0 22px;border-radius:12px;border:0;font-family:inherit;font-weight:700;font-size:16px;cursor:pointer;background:#f0eff7;color:var(--ink)}
+.g-foot .next{margin-left:auto;background:var(--blue);color:#fff}.g-foot button[hidden]{display:none}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}.step h3:focus{outline:0}
+.link{border:0;background:none;padding:12px 0;color:var(--blue);font-family:inherit;font-weight:700;font-size:17px;text-decoration:underline;cursor:pointer}
+@media(max-width:760px){.step{grid-template-columns:minmax(0,1fr);gap:20px}.bar button{font-size:0}.bar button::before{margin-bottom:0}.bar{padding-bottom:0}.g-body{padding-block:16px 20px}.step h3{font-size:22px}}
 </style>
 </head>
 <body>
@@ -51,8 +75,8 @@ footer{padding-block:28px;color:var(--sub);font-size:15px;text-align:center}a{co
     <div class="brand"><img src="icon.svg" alt="" width="44" height="44">Save money</div>
     <h1>내 계정에 만드는<br>나만의 가계부</h1>
     <p>GitHub 계정으로 시작하면 내 가계부 사이트가 만들어집니다. 적은 내역은 내 계정에만 저장되고, 가족을 초대해 함께 쓸 수도 있어요.</p>
-    <a class="btn" href="https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fgeonjaeland%2Fsave-money-open&amp;project-name=save-money&amp;repository-name=save-money&amp;stores=%5B%7B%22type%22%3A%22integration%22%2C%22integrationSlug%22%3A%22supabase%22%2C%22productSlug%22%3A%22supabase%22%7D%5D"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub으로 시작하기</a>
-    <p class="note">설치는 처음 한 번만, 컴퓨터에서 하는 것이 편해요.</p>
+    <a class="btn" data-guide href="https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fgeonjaeland%2Fsave-money-open&amp;project-name=save-money&amp;repository-name=save-money&amp;stores=%5B%7B%22type%22%3A%22integration%22%2C%22integrationSlug%22%3A%22supabase%22%2C%22productSlug%22%3A%22supabase%22%7D%5D"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub으로 시작하기</a>
+    <p class="note">누르면 설명서가 열려요. 설치는 처음 한 번만, 컴퓨터에서 하는 것이 편해요.</p>
   </div>
   <div class="shots"><img src="home.webp" width="780" height="1560" alt="월별 수입과 지출, 분류별 도표가 보이는 홈 화면 (예시 데이터)"><img src="history.webp" width="780" height="1560" alt="날짜별 지출 내역 화면 (예시 데이터)"></div>
 </div></header>
@@ -66,6 +90,7 @@ footer{padding-block:28px;color:var(--sub);font-size:15px;text-align:center}a{co
     <li><div><h3>데이터 보관함 추가</h3><p>Supabase 화면에서 약관에 동의하고, 지역은 <b>Seoul</b>, 요금제는 <b>Free</b>를 고르세요.</p></div></li>
     <li><div><h3>완성된 주소 열기</h3><p>몇 분 뒤 배포가 끝나면 내 사이트를 열어 이메일로 가입하고 <b>새 가계부 만들기</b>를 누르세요. 만들기 전까지는 주소를 아는 누구나 가입할 수 있으니 바로 만드는 것이 좋아요.</p></div></li>
   </ol>
+  <button class="link" type="button" data-guide>자세한 설명서 열기</button>
 </div></section>
 
 <section class="safe"><div class="wrap">
@@ -87,9 +112,86 @@ footer{padding-block:28px;color:var(--sub);font-size:15px;text-align:center}a{co
 
 <section class="end"><div class="wrap">
   <h2>오늘 쓴 돈부터 적어 보세요</h2>
-  <a class="btn" href="https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fgeonjaeland%2Fsave-money-open&amp;project-name=save-money&amp;repository-name=save-money&amp;stores=%5B%7B%22type%22%3A%22integration%22%2C%22integrationSlug%22%3A%22supabase%22%2C%22productSlug%22%3A%22supabase%22%7D%5D">GitHub으로 시작하기</a>
+  <a class="btn" data-guide href="https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fgeonjaeland%2Fsave-money-open&amp;project-name=save-money&amp;repository-name=save-money&amp;stores=%5B%7B%22type%22%3A%22integration%22%2C%22integrationSlug%22%3A%22supabase%22%2C%22productSlug%22%3A%22supabase%22%7D%5D">GitHub으로 시작하기</a>
 </div></section>
 </main>
 <footer class="wrap">화면 속 이름과 금액은 예시입니다.</footer>
+<dialog id="guide" aria-labelledby="g-title">
+  <div class="g-head"><b id="g-title">설치 설명서</b><button class="x" type="button" id="g-close" aria-label="설명서 닫기">×</button></div>
+  <div class="bar" id="g-bar"></div>
+  <div class="g-body" id="g-body">
+    <div class="step" hidden>
+      <div><h3 tabindex="-1">시작하기 전에</h3><p>GitHub 계정 하나만 있으면 됩니다. 이미 있다면 바로 다음으로 넘어가세요.</p>
+        <ul><li><a href="https://github.com/signup" target="_blank" rel="noopener">GitHub 가입하기</a>를 눌러 이메일, 비밀번호, 사용자 이름을 정합니다.</li><li>메일로 온 확인 번호를 입력하면 가입이 끝납니다.</li></ul>
+        <p class="tip"><b>GitHub, Vercel, Supabase가 뭔가요?</b><br>GitHub은 앱 코드를, Vercel은 내 사이트를, Supabase는 가계부 내역을 보관하는 곳입니다. 셋 다 무료로 시작할 수 있어요.</p></div>
+      <div class="mock" aria-hidden="true"><i>설치하면 내 계정에 생기는 것</i><span>GitHub · 앱 코드</span><span>Vercel · 내 사이트 주소</span><span>Supabase · 가계부 내역</span></div>
+    </div>
+    <div class="step" hidden>
+      <div><h3 tabindex="-1">GitHub으로 Vercel 로그인</h3><p>아래 버튼을 누르면 새 탭에서 설치가 시작됩니다. 이 설명서는 그대로 남아 있으니 탭을 오가며 따라 하세요.</p>
+        <p><a class="btn" id="open" target="_blank" rel="noopener" href="https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fgeonjaeland%2Fsave-money-open&amp;project-name=save-money&amp;repository-name=save-money&amp;stores=%5B%7B%22type%22%3A%22integration%22%2C%22integrationSlug%22%3A%22supabase%22%2C%22productSlug%22%3A%22supabase%22%7D%5D">새 탭에서 설치 시작하기</a></p>
+        <ul><li><b>Continue with GitHub</b>을 누릅니다.</li><li>GitHub이 연결을 허용할지 물으면 <b>Authorize</b>를 누릅니다.</li><li>요금제를 물으면 개인용 무료인 <b>Hobby</b>를 고릅니다.</li></ul>
+        <p class="tip">전화번호 확인이 나올 수 있어요. Vercel이 본인 확인을 위해 묻는 것입니다.</p></div>
+      <div class="mock" aria-hidden="true"><i>Vercel 로그인 화면</i><span class="hit">Continue with GitHub</span><span>Continue with Google</span><span>Continue with Email</span></div>
+    </div>
+    <div class="step" hidden>
+      <div><h3 tabindex="-1">저장소 만들기</h3><p>앱 코드를 내 GitHub에 복사하는 단계입니다.</p>
+        <ul><li><b>Git Scope</b>에서 내 GitHub 이름을 고릅니다. 목록이 비어 있으면 <b>Add GitHub Account</b>를 눌러 Vercel 설치를 허용하세요.</li><li>저장소 이름 <b>save-money</b>는 그대로 둡니다.</li><li><b>Private</b>(비공개) 표시가 있으면 켜진 채로 두고 <b>Create</b>를 누릅니다.</li></ul>
+        <p class="tip">같은 이름이 이미 있다고 나오면 이름 뒤에 숫자를 붙이세요. 예: save-money2</p></div>
+      <div class="mock" aria-hidden="true"><i>저장소 만들기 화면</i><span>Git Scope: 내 GitHub 이름</span><span>save-money</span><span>✓ Private</span><span class="hit">Create</span></div>
+    </div>
+    <div class="step" hidden>
+      <div><h3 tabindex="-1">Supabase 추가하기</h3><p>가계부 내역을 보관할 곳을 만드는 단계입니다. 건너뛰면 앱이 동작하지 않아요.</p>
+        <ul><li>Supabase 옆의 <b>Add</b> 또는 <b>Create</b>를 누르고 약관에 동의합니다.</li><li>지역(Region)은 <b>Seoul</b>을 고릅니다. 없으면 가까운 Tokyo를 고르세요.</li><li>요금제(Plan)는 <b>Free</b>를 고르고 계속 진행합니다.</li></ul>
+        <p class="tip warn">이미 Supabase를 쓰고 있다면 기존 것을 연결하지 말고 <b>새로 만드세요.</b> 다른 자료와 섞이면 설치가 실패할 수 있어요.</p></div>
+      <div class="mock" aria-hidden="true"><i>Supabase 추가 화면</i><span class="pick">Region: Seoul</span><span class="pick">Plan: Free</span><span class="hit">Create</span></div>
+    </div>
+    <div class="step" hidden>
+      <div><h3 tabindex="-1">배포하고 기다리기</h3><p>이제 내 사이트가 만들어집니다. 보통 몇 분 안에 끝나요.</p>
+        <ul><li><b>Deploy</b> 버튼이 보이면 누릅니다. 자동으로 시작되기도 합니다.</li><li>축하 화면이 나오면 <b>Continue to Dashboard</b>를 누릅니다.</li><li><b>Visit</b>을 누르면 내 가계부 사이트가 열립니다. 이 주소를 즐겨찾기에 넣어 두세요.</li></ul>
+        <p class="tip"><b>‘거의 다 됐어요’ 화면이 나오면</b> Supabase가 연결되지 않은 것입니다. 그 화면의 안내대로 연결한 뒤 다시 배포하세요.</p></div>
+      <div class="mock" aria-hidden="true"><i>배포가 끝난 화면</i><span>Congratulations!</span><span class="hit">Continue to Dashboard</span><span>다음 화면에서 Visit</span></div>
+    </div>
+    <div class="step" hidden>
+      <div><h3 tabindex="-1">가입하고 가계부 만들기</h3><p>마지막 단계입니다. 내 사이트에서 진행하세요.</p>
+        <ul><li>이메일과 비밀번호(6자 이상)를 정하고 <b>회원가입</b>을 누릅니다. 확인 메일은 오지 않아요.</li><li>가계부에 표시할 내 이름을 적고 <b>만들기</b>를 누르면 끝입니다.</li><li>휴대폰에서도 같은 주소를 열고 <b>홈 화면에 추가</b>하면 앱처럼 쓸 수 있어요.</li></ul>
+        <p class="tip warn">가계부를 만들기 전까지는 주소를 아는 누구나 가입할 수 있어요. <b>배포가 끝나면 바로 만드세요.</b></p><p class="tip"><b>가족과 함께 쓰려면</b> 설정의 ‘가입 허용 이메일’에 가족 이메일을 넣고, 내 사이트 주소와 초대 코드를 보내세요.</p></div>
+      <div class="mock" aria-hidden="true"><i>가계부 시작하기 화면</i><span>내 이름: 민수</span><span>가계부 이름: 우리집</span><span class="hit">만들기</span></div>
+    </div>
+    <p class="note">그림은 이해를 돕기 위한 것으로, 실제 화면과 조금 다를 수 있어요.</p>
+  </div>
+  <div class="g-foot"><button type="button" id="g-prev">이전</button><button type="button" class="next" id="g-next">다음</button></div>
+</dialog>
+<script>
+{
+  const $ = (id) => document.getElementById(id);
+  const names = ["준비", "로그인", "저장소", "Supabase", "배포", "가입"];
+  const guide = $("guide"), steps = [...guide.querySelectorAll(".step")];
+  // 창을 닫거나 새로고침해도 보던 단계부터 이어서 보기
+  let now = 0;
+  try { now = Math.min(Math.max(Number(localStorage.getItem("guideStep")) || 0, 0), steps.length - 1); } catch {}
+  const tabs = names.map((name, i) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = name; b.setAttribute("aria-label", `${i + 1}단계 ${name}`);
+    b.onclick = () => show(i);
+    $("g-bar").append(b);
+    return b;
+  });
+  function show(i) {
+    now = i;
+    steps.forEach((s, k) => (s.hidden = k !== i));
+    tabs.forEach((b, k) => { b.classList.toggle("done", k < i); k === i ? b.setAttribute("aria-current", "step") : b.removeAttribute("aria-current"); });
+    $("g-title").textContent = `설치 설명서 · ${i + 1}/${steps.length}`;
+    $("g-prev").hidden = i === 0;
+    $("g-next").textContent = i === steps.length - 1 ? "완료" : "다음";
+    $("g-body").scrollTop = 0;
+    steps[i].querySelector("h3").focus({ preventScroll: true });
+    try { localStorage.setItem("guideStep", i); } catch {}
+  }
+  document.querySelectorAll("[data-guide]").forEach((el) => el.addEventListener("click", (e) => { e.preventDefault(); guide.showModal(); show(now); }));
+  $("g-close").onclick = () => guide.close();
+  $("g-prev").onclick = () => show(now - 1);
+  $("g-next").onclick = () => { if (now < steps.length - 1) return show(now + 1); show(0); guide.close(); };
+}
+</script>
 </body>
 </html>
