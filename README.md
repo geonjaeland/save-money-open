@@ -6,9 +6,11 @@
 - 가족이 입력하면 내 화면에도 바로 반영
 - 휴대폰 홈 화면에 추가하면 앱처럼 사용
 
+👉 **[시작 페이지에서 설치하기](https://geonjaeland.github.io/save-money-open/)**
+
 ## 설치 (컴퓨터 권장)
 
-준비물: [GitHub](https://github.com/signup) 계정, 그리고 그 계정으로 로그인한 [Vercel](https://vercel.com/signup) 계정.
+준비물: [GitHub](https://github.com/signup) 계정. Vercel 은 진행 중에 GitHub 으로 로그인하면 됩니다.
 
 ### 1. 버튼 누르기
 
@@ -18,20 +20,14 @@
 2. Supabase 추가 화면이 나오면 지역은 **Seoul**, 요금제는 **Free** 를 고릅니다.
 3. **Deploy** 를 누르고 기다립니다. 데이터베이스 표는 자동으로 만들어집니다.
 
-### 2. 가입 확인 메일 끄기
+### 2. 바로 가입하고 가계부 만들기
 
-Supabase 의 기본 메일은 프로젝트 팀원에게만 발송되어, 켜 두면 가족이 가입할 수 없습니다.
-
-Vercel 프로젝트 → **Storage** → Supabase 열기 → **Open in Supabase** → **Authentication → Sign In / Providers → Email** → **Confirm email** 끄고 저장
-
-### 3. 바로 가입하고 가계부 만들기
-
-배포된 주소를 열고 **처음이에요 (회원가입)** → **새 가계부 만들기** 순서로 진행합니다.
+배포된 주소를 열어 이메일로 가입한 뒤 **새 가계부 만들기** 를 누릅니다. 확인 메일은 필요 없습니다.
 
 > 가계부를 만들기 전까지는 주소를 아는 누구나 가입할 수 있으니 **설치 직후 바로** 만드세요.
 > 가계부가 만들어지면 그때부터 허용한 이메일만 가입할 수 있습니다.
 
-### 4. 가족 초대 (선택)
+### 3. 가족 초대 (선택)
 
 **설정 → 가입 허용 이메일** 에 가족 이메일을 추가하고, 배포 주소와 **초대 코드**를 알려 주세요.
 
@@ -57,9 +53,9 @@ Vercel 프로젝트 → **Storage** → Supabase 열기 → **Open in Supabase**
 
 ## 직접 설치 / 개발
 
-1. 새 Supabase 프로젝트의 **SQL Editor** 에 `supabase/migrations/001_init.sql` 을 붙여넣고 한 번 실행합니다.
-2. `.env.example` 을 `.env.local` 로 복사해 Project URL 과 publishable key 를 채웁니다.
+1. 새 Supabase 프로젝트의 **SQL Editor** 에 `supabase/migrations/` 의 파일을 번호 순서대로 붙여넣고 한 번씩 실행합니다.
+2. `.env.example` 을 `.env.local` 로 복사해 Project URL 과 publishable key 를 채웁니다. `SUPABASE_SECRET_KEY` 까지 넣으면 확인 메일 없이 가입됩니다. (넣지 않으면 Supabase 의 **Authentication → Sign In / Providers → Email** 에서 **Confirm email** 을 끄세요.)
 3. `npm install` → `npm run dev` → http://localhost:3000
 
-DB 구조를 바꿀 때는 `supabase/migrations/002_이름.sql` 처럼 파일을 추가하고, 마지막 줄에
-`insert into app_migrations (name) values ('002_이름');` 을 넣으세요. 다음 배포 때 한 번 실행됩니다.
+DB 구조를 바꿀 때는 `supabase/migrations/003_이름.sql` 처럼 파일을 추가하고, 마지막 줄에
+`insert into app_migrations (name) values ('003_이름');` 을 넣으세요. 다음 배포 때 한 번 실행됩니다.
