@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#DCE8FF"/>
+      <stop offset="0.55" stop-color="#E9E2FF"/>
+      <stop offset="1" stop-color="#FBE6F0"/>
+    </linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FCC8D6"/>
+      <stop offset="1" stop-color="#F5A9BF"/>
+    </linearGradient>
+    <linearGradient id="coin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFE7A8"/>
+      <stop offset="1" stop-color="#FFD27A"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <ellipse cx="256" cy="448" rx="150" ry="16" fill="#9C8FD6" opacity="0.18"/>
+  <!-- coin -->
+  <circle cx="262" cy="128" r="40" fill="url(#coin)" stroke="#F2BC55" stroke-width="7"/>
+  <circle cx="262" cy="128" r="22" fill="none" stroke="#F2BC55" stroke-width="5" opacity="0.8"/>
+  <!-- tail -->
+  <path d="M112 292 q-34 -6 -28 -36 q8 -24 30 -10" fill="none" stroke="#F49AB4" stroke-width="11" stroke-linecap="round"/>
+  <!-- legs -->
+  <rect x="168" y="372" width="48" height="62" rx="18" fill="#F49AB4"/>
+  <rect x="300" y="372" width="48" height="62" rx="18" fill="#F49AB4"/>
+  <!-- ear (back) -->
+  <path d="M300 196 L318 140 Q326 128 334 140 L352 206 Z" fill="#F49AB4"/>
+  <!-- body -->
+  <ellipse cx="256" cy="300" rx="152" ry="118" fill="url(#body)"/>
+  <!-- ear (front) -->
+  <path d="M196 196 L214 136 Q222 124 230 136 L252 200 Z" fill="#F7B0C4"/>
+  <!-- slot -->
+  <rect x="220" y="196" width="80" height="13" rx="6.5" fill="#D9708F" opacity="0.85"/>
+  <!-- snout -->
+  <ellipse cx="392" cy="300" rx="44" ry="36" fill="#F49AB4"/>
+  <ellipse cx="380" cy="300" rx="7" ry="10" fill="#D06A8A"/>
+  <ellipse cx="404" cy="300" rx="7" ry="10" fill="#D06A8A"/>
+  <!-- eye & cheek -->
+  <circle cx="330" cy="258" r="11" fill="#4A3F55"/>
+  <circle cx="334" cy="254" r="3.5" fill="#FFFFFF"/>
+  <ellipse cx="318" cy="314" rx="20" ry="12" fill="#F27FA2" opacity="0.45"/>
+  <!-- shine -->
+  <ellipse cx="190" cy="258" rx="40" ry="20" fill="#FFFFFF" opacity="0.35" transform="rotate(-20 190 258)"/>
+</svg>
