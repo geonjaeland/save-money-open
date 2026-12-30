@@ -1,0 +1,6 @@
+
+/* 체험판 안내 줄 */
+.demo-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; margin: 0 0 16px; padding: 10px 14px; border-radius: 14px; background: #ffe9ef; color: #4a3040; font-size: 13.5px; line-height: 1.5; word-break: keep-all; }
+.demo-bar a { color: #a33a5d; font-weight: 800; text-decoration: underline; }
+.demo-msg { max-width: 420px; margin: 40px auto; text-align: center; }
+.demo-msg .btn { margin-top: 16px; }

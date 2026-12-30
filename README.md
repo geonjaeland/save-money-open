@@ -7,7 +7,7 @@
 - 가족이 입력하면 내 화면에도 바로 반영
 - 휴대폰 홈 화면에 추가하면 앱처럼 사용
 
-👉 **[시작 페이지에서 설치하기](https://geonjaeland.github.io/save-money-open/)**
+👉 **[설치 없이 체험해 보기](https://geonjaeland.github.io/save-money-open/demo/)** · **[기능 소개와 설치](https://geonjaeland.github.io/save-money-open/)**
 
 ## 설치 (컴퓨터 권장)
 
@@ -60,3 +60,11 @@
 
 DB 구조를 바꿀 때는 `supabase/migrations/003_이름.sql` 처럼 파일을 추가하고, 마지막 줄에
 `insert into app_migrations (name) values ('003_이름');` 을 넣으세요. 다음 배포 때 한 번 실행됩니다.
+
+## 체험판 고치기 (개발자용)
+
+`docs/demo` 는 실제 앱 화면을 브라우저 안의 예시 데이터로 돌리는 체험판입니다. 앱 화면을 고친 뒤 아래 명령으로 다시 만드세요.
+
+```bash
+npm install --no-save esbuild@0.25 buffer@6 fflate@0.8 && node demo/build.mjs
+```

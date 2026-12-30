@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Save money · 나만의 가계부 만들기</title>
-<meta name="description" content="GitHub 계정으로 시작해 내 계정에 설치하는 무료 공개 가계부. 혼자 또는 가족과 함께 쓰세요.">
+<meta name="description" content="지출, 계좌 잔액, 카드값, 적금 만기까지 가족과 함께 관리하는 무료 공개 가계부. 설치 없이 체험해 보고 내 계정에 만들어 쓰세요.">
 <meta property="og:title" content="Save money · 나만의 가계부 만들기">
 <meta property="og:description" content="내 계정에 설치하고, 내역도 내 계정에만 저장되는 가계부">
 <meta property="og:image" content="https://geonjaeland.github.io/save-money-open/og.png">
@@ -67,6 +67,11 @@ dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#2b2
 button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}.step h3:focus{outline:0}
 .link{border:0;background:none;padding:12px 0;color:var(--blue);font-family:inherit;font-weight:700;font-size:17px;text-decoration:underline;cursor:pointer}
 @media(max-width:760px){.step{grid-template-columns:minmax(0,1fr);gap:20px}.bar button{font-size:0}.bar button::before{margin-bottom:0}.bar{padding-bottom:0}.g-body{padding-block:16px 20px}.step h3{font-size:22px}}
+.acts{display:flex;flex-wrap:wrap;gap:12px}.btn.try{background:#fff;color:var(--ink);box-shadow:0 2px 12px #6c5fb02e}.btn.try:hover{background:#fff5f8}
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.feat figure{margin:0;border-radius:24px;padding:24px 24px 0;overflow:hidden;display:flex;flex-direction:column}.feat figcaption{flex:1;padding-bottom:22px}.feat p{margin:0;color:#4b495e;font-size:16px}
+.feat img{border-radius:20px 20px 0 0;border:5px solid #fff;border-bottom:0;width:100%;height:330px;object-fit:cover;object-position:top}
+.a{background:#dce8ff}.b{background:#e9e2ff}.c{background:#ffe0e9}.also{margin-top:44px}
+@media(max-width:760px){.feat{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -74,23 +79,43 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}.step h3:f
   <div class="text">
     <div class="brand"><img src="icon.svg" alt="" width="44" height="44">Save money</div>
     <h1>내 계정에 만드는<br>나만의 가계부</h1>
-    <p>GitHub 계정으로 시작하면 내 가계부 사이트가 만들어집니다. 적은 내역은 내 계정에만 저장되고, 가족을 초대해 함께 쓸 수도 있어요.</p>
-    <a class="btn" data-guide href="https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fgeonjaeland%2Fsave-money-open&amp;project-name=save-money&amp;repository-name=save-money&amp;stores=%5B%7B%22type%22%3A%22integration%22%2C%22integrationSlug%22%3A%22supabase%22%2C%22productSlug%22%3A%22supabase%22%7D%5D"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub으로 시작하기</a>
-    <p class="note">누르면 설명서가 열려요. 설치는 처음 한 번만, 컴퓨터에서 하는 것이 편해요.</p>
+    <p>쓴 돈을 적으면 통계와 계좌 잔액, 카드값이 함께 계산돼요. 가족과 같이 쓸 수 있고, 내역은 이 앱을 만든 사람이 아니라 내 계정에만 저장됩니다.</p>
+    <div class="acts"><a class="btn try" href="demo/">설치 없이 체험해 보기</a><a class="btn" data-guide href="https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fgeonjaeland%2Fsave-money-open&amp;project-name=save-money&amp;repository-name=save-money&amp;stores=%5B%7B%22type%22%3A%22integration%22%2C%22integrationSlug%22%3A%22supabase%22%2C%22productSlug%22%3A%22supabase%22%7D%5D">내 앱 만들기</a></div>
+    <p class="note">설치는 가족 중 한 사람이 처음 한 번만, 컴퓨터에서 하는 것이 편해요.</p>
   </div>
   <div class="shots"><img src="home.webp" width="780" height="1560" alt="월별 수입과 지출, 분류별 도표가 보이는 홈 화면 (예시 데이터)"><img src="history.webp" width="780" height="1560" alt="날짜별 지출 내역 화면 (예시 데이터)"></div>
 </div></header>
 
 <main>
 <section><div class="wrap">
-  <h2>버튼을 누르면 이렇게 진행돼요</h2>
+  <h2>이런 걸 할 수 있어요</h2>
+  <div class="feat">
+    <figure class="a"><figcaption><h3>내역마다 남는 잔액</h3><p>계좌를 열면 내역 금액 아래에 그때 잔액이 보여요. 돈이 어디서 어디로 움직였는지 따라갈 수 있어요.</p></figcaption><img src="balance.webp" loading="lazy" width="780" height="1000" alt="생활비 통장의 내역과 내역별 잔액 화면 (예시 데이터)"></figure>
+    <figure class="c"><figcaption><h3>다음 달에 나갈 카드값</h3><p>카드로 쓴 돈을 달마다 모아 다음 달에 얼마가 빠져나갈지 알려줘요. 미리 낸 돈과 할인도 빼고 계산해요.</p></figcaption><img src="card.webp" loading="lazy" width="780" height="1000" alt="달마다 카드값이 정리된 화면 (예시 데이터)"></figure>
+    <figure class="b"><figcaption><h3>한눈에 보는 지출 통계</h3><p>최근 6개월을 비교하고, 어느 분류에 많이 썼는지 소분류와 사람별로 확인해요.</p></figcaption><img src="stats.webp" loading="lazy" width="780" height="1000" alt="여섯 달 수입과 지출 막대와 지출 구성 도표 (예시 데이터)"></figure>
+  </div>
+  <div class="facts also">
+    <div><h3>매달 같은 내역은 자동으로</h3><p>월세, 구독료, 월급, 적금 이체를 한 번 등록하면 날짜에 맞춰 기록돼요. 잠시 끄고 원하는 달부터 다시 켤 수도 있어요.</p></div>
+    <div><h3>이번 달에 낼 돈 정리</h3><p>누가, 얼마를, 어느 계좌로 내는지 계획표로 보고 계좌번호와 금액을 복사해요.</p></div>
+    <div><h3>적금 만기 챙기기</h3><p>만기 30일 전부터 알려주고, 이자를 적은 뒤 돈을 옮길 계좌까지 한 번에 정리해요.</p></div>
+    <div><h3>통장부터 대출까지 자산 관리</h3><p>은행, 카드, 저축, 투자, 대출, 현금을 모아 순자산을 계산하고 계좌끼리 이체해요.</p></div>
+    <div><h3>우리 집에 맞는 분류</h3><p>대분류와 소분류의 이름, 아이콘, 색, 순서를 마음대로 바꿔요.</p></div>
+    <div><h3>빠른 검색</h3><p>메모, 분류, 결제수단, 금액으로 지난 내역을 찾고 합계까지 확인해요.</p></div>
+    <div><h3>가족이 같이</h3><p>한 사람이 적으면 다른 가족 화면에도 바로 나타나고, 누가 적었는지도 보여요.</p></div>
+    <div><h3>휴대폰과 컴퓨터 모두</h3><p>휴대폰 홈 화면에 추가하면 앱처럼 열리고, 태블릿과 컴퓨터에서는 넓은 화면에 맞춰 보여요.</p></div>
+    <div><h3>파일로 백업</h3><p>기간을 정해 엑셀용 파일로 받거나, 가계부 전체를 보관용 파일로 저장해요.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>설치는 이렇게 진행돼요</h2>
   <ol>
     <li><div><h3>GitHub으로 로그인</h3><p>Vercel 화면이 열리면 <b>Continue with GitHub</b>을 누르세요. 처음이면 무료(Hobby) 계정이 만들어집니다.</p></div></li>
     <li><div><h3>저장소 만들기</h3><p>이름은 그대로 두고 <b>Create</b>를 누르면 앱이 내 GitHub에 복사됩니다.</p></div></li>
     <li><div><h3>데이터 보관함 추가</h3><p>Supabase 화면에서 약관에 동의하고, 지역은 <b>Seoul</b>, 요금제는 <b>Free</b>를 고르세요.</p></div></li>
     <li><div><h3>완성된 주소 열기</h3><p>몇 분 뒤 배포가 끝나면 내 사이트를 열어 이메일로 가입하고 <b>새 가계부 만들기</b>를 누르세요. 만들기 전까지는 주소를 아는 누구나 가입할 수 있으니 바로 만드는 것이 좋아요.</p></div></li>
   </ol>
-  <button class="link" type="button" data-guide>자세한 설명서 열기</button>
+  <button class="link" type="button" data-guide>그림이 있는 설치 설명서 열기</button>
 </div></section>
 
 <section class="safe"><div class="wrap">
@@ -104,6 +129,7 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}.step h3:f
 
 <section><div class="wrap">
   <h2>자주 묻는 질문</h2>
+  <details><summary>체험판에 적은 내용은 어디에 저장되나요?</summary><p>어디에도 저장되지 않아요. 보고 있는 화면 안에서만 움직이고, 새로 고치면 처음 예시로 돌아갑니다.</p></details>
   <details><summary>가족도 설치해야 하나요?</summary><p>아니요. 한 사람만 설치하면 됩니다. 설정에서 가족 이메일을 허용하고 내 사이트 주소와 초대 코드를 보내세요. 가족은 GitHub 계정이 없어도 됩니다.</p></details>
   <details><summary>휴대폰에서 앱처럼 쓸 수 있나요?</summary><p>네. 내 사이트를 연 뒤 아이폰은 Safari의 공유 → 홈 화면에 추가, 안드로이드는 Chrome 메뉴 → 홈 화면에 추가를 누르세요.</p></details>
   <details><summary>돈이 드나요?</summary><p>앱은 무료이고, Vercel과 Supabase의 무료 요금제로 시작할 수 있어요. 한도와 요금은 각 서비스의 정책을 따릅니다.</p></details>
@@ -111,11 +137,11 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}.step h3:f
 </div></section>
 
 <section class="end"><div class="wrap">
-  <h2>오늘 쓴 돈부터 적어 보세요</h2>
-  <a class="btn" data-guide href="https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fgeonjaeland%2Fsave-money-open&amp;project-name=save-money&amp;repository-name=save-money&amp;stores=%5B%7B%22type%22%3A%22integration%22%2C%22integrationSlug%22%3A%22supabase%22%2C%22productSlug%22%3A%22supabase%22%7D%5D">GitHub으로 시작하기</a>
+  <h2>먼저 가볍게 눌러 보세요</h2>
+  <div class="acts" style="justify-content:center"><a class="btn try" href="demo/">설치 없이 체험해 보기</a><a class="btn" data-guide href="https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fgeonjaeland%2Fsave-money-open&amp;project-name=save-money&amp;repository-name=save-money&amp;stores=%5B%7B%22type%22%3A%22integration%22%2C%22integrationSlug%22%3A%22supabase%22%2C%22productSlug%22%3A%22supabase%22%7D%5D">내 앱 만들기</a></div>
 </div></section>
 </main>
-<footer class="wrap">화면 속 이름과 금액은 예시입니다.</footer>
+<footer class="wrap">화면 속 이름과 금액은 예시입니다. · <a href="https://github.com/geonjaeland/save-money-open">코드 보기</a></footer>
 <dialog id="guide" aria-labelledby="g-title">
   <div class="g-head"><b id="g-title">설치 설명서</b><button class="x" type="button" id="g-close" aria-label="설명서 닫기">×</button></div>
   <div class="bar" id="g-bar"></div>
