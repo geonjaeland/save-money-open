@@ -215,7 +215,6 @@ h1, h2, h3 { margin: 0; }
 /* 막대 */
 .bar { height: 6px; border-radius: 3px; background: var(--fill); overflow: hidden; margin-top: 6px; }
 .bar > span { display: block; height: 100%; border-radius: 3px; background: var(--tint); }
-.bar.over > span { background: var(--red); }
 
 /* 도넛 */
 .donut-wrap { display: flex; align-items: center; gap: 20px; }
@@ -333,9 +332,6 @@ input[type="color"]::-webkit-color-swatch { border: none; border-radius: 50%; }
 .swap-btn { width: 36px; height: 36px; border-radius: 50%; border: none; background: var(--fill); color: var(--tint); display: grid; place-items: center; cursor: pointer; flex: none; }
 .swap-btn svg { width: 18px; height: 18px; }
 
-/* 예산 표 */
-.budget-grid { display: grid; grid-template-columns: 1fr 150px; gap: 6px 12px; align-items: center; }
-.budget-grid input { height: 38px; border-radius: 10px; border: none; background: var(--fill); color: var(--label); padding: 0 10px; text-align: right; font: inherit; }
 .inline-ico { width: 13px; height: 13px; margin-left: 5px; vertical-align: -1px; color: var(--label-2); }
 .cell-value.transfer { color: var(--label-2); }
 .list > div > .cell + .cell { box-shadow: inset 0 0.5px 0 var(--sep); }
@@ -426,13 +422,11 @@ body {
 
 /* 입력 */
 .search { background: rgba(255, 255, 255, 0.75); border: 1px solid var(--line); box-shadow: var(--shadow); }
-.input, .emoji-input, .budget-grid input { background: var(--fill); }
-.input:focus { box-shadow: 0 0 0 2px rgba(124, 164, 245, 0.5); }
+.input, .emoji-input, .input:focus { box-shadow: 0 0 0 2px rgba(124, 164, 245, 0.5); }
 
 /* 막대 · 그래프 */
 .bar { background: var(--fill); }
 .bar > span { background: linear-gradient(90deg, #a9c6fb, #c2b5f5); }
-.bar.over > span { background: linear-gradient(90deg, #f6b0b9, #ef8f9c); }
 .trend-bars span { opacity: 0.7; }
 
 /* 기타 */
@@ -479,3 +473,20 @@ a.cell:active, button.cell:active { background: var(--tint-soft); }
 .plan-items { min-width: 0; }
 .plan-items .cell { padding-left: 12px; }
 @media (max-width: 420px) { .plan-group { grid-template-columns: 78px 1fr; } .plan-cat-btn { padding: 4px 8px; font-size: 12px; } }
+
+/* 빠진 입력칸 표시 */
+.field:has([data-missing]) { box-shadow: inset 3px 0 0 var(--red); }
+.field:has([data-missing]) > label, .field:has([data-missing]) > .field-label { color: var(--red); }
+
+/* 가운데 뜨는 작은 창 */
+.sheet { width: min(400px, calc(100vw - 32px)); padding: 20px; border: none; border-radius: var(--radius); background: var(--card-solid); color: var(--label); box-shadow: 0 20px 60px rgba(31, 35, 48, 0.25); }
+.sheet::backdrop { background: rgba(31, 35, 48, 0.35); }
+.sheet h2 { font-size: 18px; }
+.sheet .form-list { margin-top: 12px; background: var(--fill); }
+.sheet .btn-row { margin-top: 16px; }
+
+/* 체크해서 고르는 줄 */
+.field.check { width: 100%; cursor: pointer; }
+.field.check > span { flex: 1; }
+.field.check small { display: block; }
+.field.check input { flex: none; width: 22px; height: 22px; appearance: auto; accent-color: var(--tint); }

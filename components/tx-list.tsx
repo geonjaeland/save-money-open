@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { Tx } from "@/lib/data";
 import type { CategoryTree } from "@/lib/categories";
 import { dayLabel } from "@/lib/format";
+import { delta, type Flow } from "@/lib/running";
 import { IconRepeat } from "./icons";
 
 export default function TxList({
@@ -12,6 +13,7 @@ export default function TxList({
   accountName,
   memberName,
   groupByDay = true,
+  flow,
   empty = "내역이 없어요.",
 }: {
   txs: Tx[];
@@ -19,6 +21,7 @@ export default function TxList({
   accountName: Map<string, string>;
   memberName: Map<string, string>;
   groupByDay?: boolean;
+  flow?: Flow; // 한 계좌의 내역일 때: 금액 아래에 그때 잔액 표시
   empty?: string;
 }) {
   if (txs.length === 0) return <div className="list"><div className="empty">{empty}</div></div>;
@@ -44,7 +47,7 @@ export default function TxList({
               </div>
             )}
             <div className="list">
-              {list.map((t) => <TxRow key={t.id} t={t} tree={tree} accountName={accountName} memberName={memberName} showDate={!groupByDay} />)}
+              {list.map((t) => <TxRow key={t.id} t={t} tree={tree} accountName={accountName} memberName={memberName} showDate={!groupByDay} flow={flow} />)}
             </div>
           </div>
         );
@@ -53,8 +56,8 @@ export default function TxList({
   );
 }
 
-function TxRow({ t, tree, accountName, memberName, showDate }: {
-  t: Tx; tree: CategoryTree; accountName: Map<string, string>; memberName: Map<string, string>; showDate: boolean;
+function TxRow({ t, tree, accountName, memberName, showDate, flow }: {
+  t: Tx; tree: CategoryTree; accountName: Map<string, string>; memberName: Map<string, string>; showDate: boolean; flow?: Flow;
 }) {
   const major = t.type === "transfer" ? null : tree.majorOf(t.category_id);
   const cat = t.category_id ? tree.byId.get(t.category_id) : undefined;
@@ -65,7 +68,9 @@ function TxRow({ t, tree, accountName, memberName, showDate }: {
   const acc = t.type === "transfer"
     ? `${accountName.get(t.account_id) ?? "?"} → ${accountName.get(t.to_account_id ?? "") ?? "?"}`
     : accountName.get(t.account_id) ?? "";
-  const sign = t.type === "income" ? "+" : t.type === "expense" ? "-" : "";
+  // 한 계좌에서 볼 때는 이체도 들어온 돈(+)·나간 돈(-)이 정해짐
+  const sign = t.type === "income" ? "+" : t.type === "expense" ? "-" : flow ? (delta(t, flow.accountId) > 0 ? "+" : "-") : "";
+  const after = flow?.after.get(t.id);
 
   return (
     <Link href={`/tx/${t.id}`} className="cell">
@@ -81,7 +86,10 @@ function TxRow({ t, tree, accountName, memberName, showDate }: {
           {memberName.size > 1 && ` · ${memberName.get(t.created_by) ?? ""}`}
         </div>
       </div>
-      <span className={`cell-value ${t.type}`}>{sign}{t.amount.toLocaleString("ko-KR")}</span>
+      <span className={`cell-value ${t.type}`}>
+        {sign}{t.amount.toLocaleString("ko-KR")}
+        {after !== undefined && <div className="cell-sub">잔액 {after.toLocaleString("ko-KR")}</div>}
+      </span>
     </Link>
   );
 }

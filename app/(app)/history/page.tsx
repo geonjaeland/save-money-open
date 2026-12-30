@@ -4,6 +4,7 @@ import { requireHousehold } from "@/lib/household";
 import { pickMonth, monthRange, monthLabel, won } from "@/lib/format";
 import { loadCategories } from "@/lib/categories";
 import { loadAccountsLite, fetchAll, TX_COLUMNS, UUID, type Tx } from "@/lib/data";
+import { loadFlow } from "@/lib/running";
 import PageHeader from "@/components/page-header";
 import TxList from "@/components/tx-list";
 import { IconChevronLeft, IconChevronRight } from "@/components/icons";
@@ -21,14 +22,17 @@ export default async function HistoryPage({ searchParams }: { searchParams: Prom
   const { supabase, householdId, members } = await requireHousehold();
   const [tree, accounts] = await Promise.all([loadCategories(supabase, householdId), loadAccountsLite(supabase, householdId)]);
 
-  const txs = await fetchAll<Tx>((from, to) => {
-    let q = supabase.from("transactions").select(TX_COLUMNS).eq("household_id", householdId).gte("date", start).lt("date", end);
-    if (type) q = q.eq("type", type);
-    if (acc) q = q.or(`account_id.eq.${acc},to_account_id.eq.${acc}`);
-    if (cat === "none") q = q.is("category_id", null).neq("type", "transfer");
-    else if (cat) q = q.in("category_id", [cat, ...tree.subsOf(cat).map((c) => c.id)]);
-    return q.order("date", { ascending: false }).order("created_at", { ascending: false }).range(from, to);
-  });
+  const [flow, txs] = await Promise.all([
+    acc ? loadFlow(supabase, householdId, acc, start) : undefined, // 결제수단 하나를 골랐을 때만 내역별 잔액
+    fetchAll<Tx>((from, to) => {
+      let q = supabase.from("transactions").select(TX_COLUMNS).eq("household_id", householdId).gte("date", start).lt("date", end);
+      if (type) q = q.eq("type", type);
+      if (acc) q = q.or(`account_id.eq.${acc},to_account_id.eq.${acc}`);
+      if (cat === "none") q = q.is("category_id", null).neq("type", "transfer");
+      else if (cat) q = q.in("category_id", [cat, ...tree.subsOf(cat).map((c) => c.id)]);
+      return q.order("date", { ascending: false }).order("created_at", { ascending: false }).order("id").range(from, to);
+    }),
+  ]);
 
   const income = txs.filter((t) => t.type === "income").reduce((s, t) => s + t.amount, 0);
   const expense = txs.filter((t) => t.type === "expense").reduce((s, t) => s + t.amount, 0);
@@ -98,7 +102,7 @@ export default async function HistoryPage({ searchParams }: { searchParams: Prom
         </div>
       )}
 
-      <TxList txs={txs} tree={tree} accountName={accountName} memberName={memberName} empty="조건에 맞는 내역이 없어요." />
+      <TxList txs={txs} tree={tree} accountName={accountName} memberName={memberName} flow={flow} empty="조건에 맞는 내역이 없어요." />
     </>
   );
 }

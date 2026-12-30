@@ -30,7 +30,7 @@ export default async function CategoriesPage({ searchParams }: { searchParams: P
       icon: m.icon,
       color: m.color,
       note: `소분류 ${subs.length}개 · 내역 ${total.toLocaleString("ko-KR")}건`,
-      confirm: `'${m.name}' 대분류를 삭제할까요?\n\n소분류 ${subs.length}개도 함께 지워지고, 내역 ${total}건은 ‘미분류’가 돼요. 이 분류의 예산도 지워져요.`,
+      confirm: `'${m.name}' 대분류를 삭제할까요?\n\n소분류 ${subs.length}개도 함께 지워지고, 내역 ${total}건은 ‘미분류’가 돼요.`,
       subs: subs.map((s) => ({
         id: s.id,
         name: s.name,

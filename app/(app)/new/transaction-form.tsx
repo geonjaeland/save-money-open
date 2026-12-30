@@ -6,6 +6,7 @@ import { saveTransaction, deleteTransaction, type FormState } from "./actions";
 import { commaDigits } from "@/lib/format";
 import type { Category } from "@/lib/categories";
 import { CategoryPicker, AccountOptions, type AccountOption } from "@/components/pickers";
+import { useFormGuard, filled, hasAmount } from "@/components/form-guard";
 
 type TxType = "expense" | "income" | "transfer";
 
@@ -56,15 +57,20 @@ export default function TransactionForm({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  const guard = useFormGuard((fd) => {
+    if (!initial) {
+      try { localStorage.setItem(LAST_ACCOUNT_KEY, accountId); } catch {}
+    }
+    formAction(fd);
+  }, (fd) => [
+    { id: "amount", label: "금액", ok: hasAmount(fd) },
+    { id: "account_id", label: type === "transfer" ? "보내는 계좌" : type === "income" ? "받은 계좌" : "결제수단", ok: filled(fd, "account_id") },
+    { id: "to_account_id", label: "받는 계좌", ok: type !== "transfer" || filled(fd, "to_account_id") },
+    { id: "date", label: "날짜", ok: filled(fd, "date") },
+  ]);
+
   return (
-    <form
-      action={(fd) => {
-        if (!initial) {
-          try { localStorage.setItem(LAST_ACCOUNT_KEY, accountId); } catch {}
-        }
-        formAction(fd);
-      }}
-    >
+    <form {...guard.formProps}>
       {initial && <input type="hidden" name="id" value={initial.id} />}
       <input type="hidden" name="type" value={type} />
       <input type="hidden" name="category_id" value={type === "transfer" ? "" : categoryId} />
@@ -145,6 +151,7 @@ export default function TransactionForm({
         </div>
       </div>
 
+      {guard.notice}
       {state.error && <p className="error">{state.error}</p>}
       {deleteError && <p className="error">{deleteError}</p>}
       <button type="submit" className="btn" disabled={pending || deleting}>{pending ? "저장 중…" : initial ? "수정 저장" : "저장"}</button>

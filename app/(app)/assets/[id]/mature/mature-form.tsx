@@ -5,6 +5,7 @@ import { matureAccount, type ActionState } from "../../actions";
 import { commaDigits } from "@/lib/format";
 import type { Category } from "@/lib/categories";
 import { CategoryPicker, AccountOptions, type AccountOption } from "@/components/pickers";
+import { useFormGuard, filled } from "@/components/form-guard";
 import { IconPlus } from "@/components/icons";
 
 const num = (s: string) => Number(s.replace(/[^0-9]/g, "")) || 0;
@@ -42,8 +43,16 @@ export default function MatureForm({
   // 남은 금액을 이 줄에 모두 넣기
   const fillRest = (i: number) => setRow(i, { amount: commaDigits(String(Math.max(0, left + num(rows[i].amount)))) });
 
+  const guard = useFormGuard(action, (fd) => [
+    { id: "date", label: "처리 날짜", ok: filled(fd, "date") },
+    ...rows.flatMap((r, i) => [
+      { id: `to-${i}`, label: "받는 계좌", ok: !num(r.amount) || !!r.to },
+      { id: `amt-${i}`, label: "이체 금액", ok: !r.to || num(r.amount) > 0 },
+    ]),
+  ]);
+
   return (
-    <form action={action}>
+    <form {...guard.formProps}>
       <input type="hidden" name="id" value={id} />
       <input type="hidden" name="interest_category_id" value={interestCat} />
       <input type="hidden" name="used_category_id" value={usedCat} />
@@ -130,6 +139,7 @@ export default function MatureForm({
         이 계좌로 넣던 반복 내역(자동 이체)은 멈춰요.
       </p>
 
+      {guard.notice}
       {state.error && <p className="error">{state.error}</p>}
       <button type="submit" className="btn" disabled={pending || left !== 0}>{pending ? "처리 중…" : "만기 처리하고 숨기기"}</button>
     </form>

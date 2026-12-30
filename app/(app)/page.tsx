@@ -6,7 +6,6 @@ import { pickMonth, monthRange, monthLabel, won, shortWon, todayKST } from "@/li
 import { loadCategories } from "@/lib/categories";
 import { loadAssets, assetTotals, ddayLabel } from "@/lib/assets";
 import MaturityBanner from "@/components/maturity-banner";
-import { loadBudgets } from "@/lib/budget";
 import { TX_COLUMNS, type Tx } from "@/lib/data";
 import DonutLabels from "@/components/donut-labels";
 import PageHeader from "@/components/page-header";
@@ -19,12 +18,11 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
   const { start, end, prev, next } = monthRange(month);
   const { supabase, householdId, members } = await requireHousehold();
 
-  const [{ data: monthTx }, tree, assets, budget, { data: recent }] = await Promise.all([
+  const [{ data: monthTx }, tree, assets, { data: recent }] = await Promise.all([
     supabase.from("transactions").select("type, amount, category_id")
       .eq("household_id", householdId).in("type", ["income", "expense"]).gte("date", start).lt("date", end).limit(5000),
     loadCategories(supabase, householdId),
     loadAssets(supabase, householdId),
-    loadBudgets(supabase, householdId, start),
     supabase.from("transactions").select(TX_COLUMNS).eq("household_id", householdId)
       .gte("date", start).lt("date", end).order("date", { ascending: false }).order("created_at", { ascending: false }).limit(6),
   ]);
@@ -67,7 +65,6 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
 
   const accountName = new Map(assets.accounts.map((a) => [a.id, a.name]));
   const memberName = new Map(members.map((m) => [m.user_id, m.nickname]));
-  const overBudget = budget.total ? expense > budget.total : false;
 
   return (
     <>
@@ -88,18 +85,6 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
         <div className="stat"><div className="label">월 지출</div><div className="value expense">{shortWon(expense)}</div><div className="foot">{won(expense)}</div></div>
         <div className="stat"><div className="label">남은 돈</div><div className={`value${income - expense < 0 ? " expense" : ""}`}>{shortWon(income - expense)}</div><div className="foot">{won(income - expense)}</div></div>
       </div>
-
-      {budget.total !== null && budget.total > 0 && (
-        <div className="card" style={{ marginBottom: 16 }}>
-          <div className="row">
-            <strong>예산 {won(budget.total)}</strong>
-            <span className={overBudget ? "expense" : "muted"}>
-              {overBudget ? `${won(expense - budget.total)} 초과` : `${won(budget.total - expense)} 남음`}
-            </span>
-          </div>
-          <div className={`bar${overBudget ? " over" : ""}`}><span style={{ width: `${Math.min(100, (expense / budget.total) * 100)}%` }} /></div>
-        </div>
-      )}
 
       <div className="grid grid-2">
         <section className="card">

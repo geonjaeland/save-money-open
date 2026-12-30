@@ -19,7 +19,7 @@ export default async function NewRecurringPage({ searchParams }: { searchParams:
       {accounts.filter((a) => !a.archived_at).length === 0 ? (
         <div className="card muted">계좌가 없어요. <Link href="/assets/new">자산</Link>에서 먼저 추가해 주세요.</div>
       ) : (
-        <RecurringForm categories={tree.all} accounts={accounts} thisMonth={todayKST().slice(0, 7)} preset={{ type, from: ok(sp.from), to: ok(sp.to) }} />
+        <RecurringForm categories={tree.all} accounts={accounts} today={todayKST()} preset={{ type, from: ok(sp.from), to: ok(sp.to) }} />
       )}
     </div>
   );

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { payCard, type ActionState } from "../../actions";
 import { commaDigits, monthLabel } from "@/lib/format";
 import { AccountOptions, type AccountOption } from "@/components/pickers";
+import { useFormGuard, filled, hasAmount } from "@/components/form-guard";
 
 export type BillInfo = { month: string; billed: number; paid: number; spent: number; refund: number; prepaid: number };
 
@@ -42,6 +43,13 @@ export default function PayForm({
     setLeftover("");
   }, [month]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  const guard = useFormGuard(action, (fd) => [
+    { id: "from", label: "결제 계좌", ok: filled(fd, "from") },
+    { id: "amount", label: "결제 금액", ok: hasAmount(fd) },
+    { id: "date", label: "결제 날짜", ok: filled(fd, "date") },
+    { id: "leftover", label: "남은 금액 처리 방법", ok: !(hasAmount(fd) && remain > 0) || !!leftover },
+  ]);
+
   if (state.ok) {
     return (
       <div className="card">
@@ -54,7 +62,7 @@ export default function PayForm({
   }
 
   return (
-    <form action={action}>
+    <form {...guard.formProps}>
       <input type="hidden" name="card_id" value={cardId} />
       <input type="hidden" name="leftover" value={leftover} />
 
@@ -111,7 +119,7 @@ export default function PayForm({
           <p className="muted" style={{ margin: "4px 0 10px" }}>
             앱에서 계산한 청구액보다 적게 냈어요. 남은 금액을 카드할인으로 처리할까요?
           </p>
-          <div className="segmented">
+          <div className="segmented" id="leftover" tabIndex={-1}>
             <button type="button" className={leftover === "discount" ? "active" : ""} onClick={() => setLeftover("discount")}>카드할인으로 처리</button>
             <button type="button" className={leftover === "keep" ? "active" : ""} onClick={() => setLeftover("keep")}>그대로 두기</button>
           </div>
@@ -128,8 +136,9 @@ export default function PayForm({
         <p className="section-foot">청구액보다 {won(-remain)} 더 내요. 더 낸 금액은 카드 잔액에 남아요.</p>
       )}
 
+      {guard.notice}
       {state.error && <p className="error">{state.error}</p>}
-      <button type="submit" className="btn" disabled={pending || !from || !num(amount) || (remain > 0 && !leftover)}>
+      <button type="submit" className="btn" disabled={pending}>
         {pending ? "결제 기록 중…" : `${won(num(amount))} 결제하기`}
       </button>
     </form>

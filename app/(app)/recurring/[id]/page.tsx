@@ -23,7 +23,7 @@ export default async function EditRecurringPage({ params }: { params: Promise<{ 
   return (
     <div className="narrow">
       <PageHeader title="반복 내역 수정" sub={`지금까지 ${count ?? 0}번 기록됨`} back="/recurring" backLabel="반복" refresh={false} />
-      <RecurringForm categories={tree.all} accounts={accounts} thisMonth={todayKST().slice(0, 7)} initial={rule as RecurringInitial} />
+      <RecurringForm categories={tree.all} accounts={accounts} today={todayKST()} initial={rule as RecurringInitial} />
     </div>
   );
 }

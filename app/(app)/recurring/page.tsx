@@ -91,7 +91,7 @@ export default async function RecurringPage() {
                       <div className="cell-sub">{next ? `다음 기록 ${next.slice(5).replace("-", "/")}` : r.active ? "종료됨" : "꺼짐"}</div>
                     </Link>
                     <span className={`cell-value ${type}`}>{won(r.amount)}</span>
-                    <ToggleRecurring id={r.id} active={r.active} />
+                    <ToggleRecurring id={r.id} name={name} active={r.active} rule={r} today={today} />
                     <IconChevronRight className="chev" />
                   </div>
                 );

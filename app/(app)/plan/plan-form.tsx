@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useActionState, useState, useTransition } from "react";
 import { savePlan, deletePlan, type PlanState } from "./actions";
 import { commaDigits } from "@/lib/format";
+import { useFormGuard, filled } from "@/components/form-guard";
 import type { Plan } from "@/lib/plans";
 
 type MemberOpt = { user_id: string; nickname: string };
@@ -19,9 +20,16 @@ export default function PlanForm({ members, categories, initial, thisMonth }: {
   const [deleting, startDelete] = useTransition();
   const [delError, setDelError] = useState("");
 
+  const guard = useFormGuard(action, (fd) => [
+    { id: "name", label: "항목", ok: filled(fd, "name") },
+    { id: "amount", label: "매달 금액", ok: filled(fd, "amount") },
+    { id: "start_month", label: "시작", ok: filled(fd, "start_month") },
+    { id: "end_month", label: "언제까지 (계속 내면 ‘계속 유지’를 켜 주세요)", ok: forever || filled(fd, "end_month") },
+  ]);
+
   return (
     <>
-      <form action={action}>
+      <form {...guard.formProps}>
         {initial && <input type="hidden" name="id" value={initial.id} />}
         <input type="hidden" name="member_id" value={member} />
         {forever && <input type="hidden" name="forever" value="on" />}
@@ -109,6 +117,7 @@ export default function PlanForm({ members, categories, initial, thisMonth }: {
         </div>
         <p className="section-foot">끝나는 달이 지나면 ‘끝난 계획’으로 옮겨지고 합계에서 빠져요.</p>
 
+        {guard.notice}
         {state.error && <p className="error">{state.error}</p>}
         <button type="submit" className="btn" disabled={pending}>{pending ? "저장 중…" : initial ? "수정 저장" : "계획 추가"}</button>
       </form>

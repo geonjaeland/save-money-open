@@ -5,6 +5,7 @@ import Link from "next/link";
 import { transferMoney, type ActionState } from "../actions";
 import { commaDigits } from "@/lib/format";
 import { AccountOptions, type AccountOption } from "@/components/pickers";
+import { useFormGuard, filled, hasAmount } from "@/components/form-guard";
 import { IconSwap } from "@/components/icons";
 
 export default function TransferForm({ accounts, today, from: f0, to: t0 }: { accounts: AccountOption[]; today: string; from?: string; to?: string }) {
@@ -19,8 +20,15 @@ export default function TransferForm({ accounts, today, from: f0, to: t0 }: { ac
     if (state.ok) { setAmount(""); setMemo(""); }
   }, [state.at, state.ok]);
 
+  const guard = useFormGuard(action, (fd) => [
+    { id: "from", label: "보내는 계좌", ok: filled(fd, "from") },
+    { id: "to", label: "받는 계좌", ok: filled(fd, "to") },
+    { id: "amount", label: "금액", ok: hasAmount(fd) },
+    { id: "date", label: "날짜", ok: filled(fd, "date") },
+  ]);
+
   return (
-    <form action={action}>
+    <form {...guard.formProps}>
       <div className="form-list section">
         <div className="field">
           <label htmlFor="from">보내는 계좌</label>
@@ -67,9 +75,10 @@ export default function TransferForm({ accounts, today, from: f0, to: t0 }: { ac
         </div>
       </div>
 
+      {guard.notice}
       {state.error && <p className="error">{state.error}</p>}
       {state.ok && <p className="success">{state.ok}</p>}
-      <button type="submit" className="btn" disabled={pending || !from || !to || !amount}>{pending ? "옮기는 중…" : "이체하기"}</button>
+      <button type="submit" className="btn" disabled={pending}>{pending ? "옮기는 중…" : "이체하기"}</button>
       <p className="section-foot" style={{ textAlign: "center", marginTop: 12 }}>
         매달 같은 날 옮기나요? <Link href={`/recurring/new?type=transfer${from ? `&from=${from}` : ""}${to ? `&to=${to}` : ""}`}>자동 이체 만들기</Link>
       </p>

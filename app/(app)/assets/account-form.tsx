@@ -4,6 +4,7 @@ import { useActionState, useState } from "react";
 import { saveAccount, type ActionState } from "./actions";
 import { KINDS, HAS_MATURITY, type AssetGroup, type Kind } from "@/lib/assets";
 import { commaSigned } from "@/lib/format";
+import { useFormGuard, filled } from "@/components/form-guard";
 import type { Member } from "@/lib/household";
 
 export type AccountInitial = { id: string; name: string; group_id: string | null; type: Kind; owner_id: string | null; initial_balance: number; note: string | null; maturity_date: string | null };
@@ -30,8 +31,13 @@ export default function AccountForm({
   const kindMajors = kindGroups.filter((g) => !g.parent_id);
   const debt = KINDS.find((k) => k.kind === kind)?.debt;
 
+  const guard = useFormGuard(action, (fd) => [
+    { id: "group", label: "분류", ok: filled(fd, "group_id") },
+    { id: "name", label: "이름", ok: filled(fd, "name") },
+  ]);
+
   return (
-    <form action={action}>
+    <form {...guard.formProps}>
       {initial && <input type="hidden" name="id" value={initial.id} />}
       <input type="hidden" name="group_id" value={groupId} />
 
@@ -103,8 +109,9 @@ export default function AccountForm({
           : "기록을 시작하기 전에 들어 있던 금액이에요. 잔액 = 시작 잔액 + 수입 − 지출 ± 이체"}
       </p>
 
+      {guard.notice}
       {state.error && <p className="error">{state.error}</p>}
-      <button type="submit" className="btn" disabled={pending || !groupId}>{pending ? "저장 중…" : initial ? "수정 저장" : "추가"}</button>
+      <button type="submit" className="btn" disabled={pending}>{pending ? "저장 중…" : initial ? "수정 저장" : "추가"}</button>
     </form>
   );
 }

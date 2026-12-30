@@ -10,6 +10,7 @@ import PageHeader from "@/components/page-header";
 import TxList from "@/components/tx-list";
 import CardMonthly from "@/components/card-monthly";
 import { cardMonthly } from "@/lib/card";
+import { runningFlow } from "@/lib/running";
 
 export default async function AccountPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -21,7 +22,7 @@ export default async function AccountPage({ params }: { params: Promise<{ id: st
     loadAccountsLite(supabase, householdId),
     supabase.from("transactions").select(TX_COLUMNS).eq("household_id", householdId)
       .or(`account_id.eq.${id},to_account_id.eq.${id}`)
-      .order("date", { ascending: false }).order("created_at", { ascending: false }).limit(10),
+      .order("date", { ascending: false }).order("created_at", { ascending: false }).order("id").limit(10),
   ]);
   const a = accounts.find((x) => x.id === id);
   if (!a) notFound();
@@ -75,6 +76,7 @@ export default async function AccountPage({ params }: { params: Promise<{ id: st
           accountName={new Map(lite.map((x) => [x.id, x.name]))}
           memberName={new Map(members.map((m) => [m.user_id, m.nickname]))}
           groupByDay={false}
+          flow={runningFlow((recent ?? []) as Tx[], a.id, a.balance)}
         />
       </div>
     </div>
