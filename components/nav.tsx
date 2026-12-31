@@ -9,7 +9,7 @@ import { IconHome, IconList, IconWallet, IconChart, IconGear, IconPlan, IconRepe
 const ITEMS = [
   { href: "/", label: "홈", Icon: IconHome, match: (p: string) => p === "/" || p.startsWith("/search") },
   { href: "/stats", label: "통계", Icon: IconChart, match: (p: string) => p.startsWith("/stats") },
-  { href: "/history", label: "내역", Icon: IconList, match: (p: string) => /^\/(history|new|tx)/.test(p) },
+  { href: "/history", label: "내역", Icon: IconList, match: (p: string) => /^\/(history|new|tx|import)/.test(p) },
   { href: "/assets", label: "자산", Icon: IconWallet, match: (p: string) => p.startsWith("/assets") },
   { href: "/plan", label: "계획", Icon: IconPlan, match: (p: string) => p.startsWith("/plan") },
   { href: "/recurring", label: "반복", Icon: IconRepeat, match: (p: string) => p.startsWith("/recurring"), wide: true },
@@ -19,7 +19,7 @@ const ITEMS = [
 
 export default function AppNav({ householdName }: { householdName: string }) {
   const pathname = usePathname();
-  const onForm = /^\/(new|tx\/)/.test(pathname);
+  const onForm = /^\/(new|import|tx\/)/.test(pathname);
 
   return (
     <>

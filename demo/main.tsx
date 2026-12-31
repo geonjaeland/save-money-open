@@ -14,6 +14,7 @@ import AssetPay from "@/app/(app)/assets/[id]/pay/page";
 import AssetMature from "@/app/(app)/assets/[id]/mature/page";
 import Export from "@/app/(app)/export/page";
 import History from "@/app/(app)/history/page";
+import Import from "@/app/(app)/import/page";
 import New from "@/app/(app)/new/page";
 import Plan from "@/app/(app)/plan/page";
 import PlanNew from "@/app/(app)/plan/new/page";
@@ -33,7 +34,7 @@ type Page = (props: any) => ReactNode | Promise<ReactNode>;
 const ROUTES: [string, Page][] = [
   ["/", Home], ["/accounts", Accounts as Page], ["/assets", Assets], ["/assets/new", AssetNew], ["/assets/groups", AssetGroups], ["/assets/transfer", Transfer],
   ["/assets/:id", Asset], ["/assets/:id/edit", AssetEdit], ["/assets/:id/pay", AssetPay], ["/assets/:id/mature", AssetMature],
-  ["/export", Export], ["/history", History], ["/new", New],
+  ["/export", Export], ["/history", History], ["/new", New], ["/import", Import],
   ["/plan", Plan], ["/plan/new", PlanNew], ["/plan/categories", PlanCategories], ["/plan/:id", PlanDetail],
   ["/recurring", Recurring], ["/recurring/new", RecurringNew], ["/recurring/:id", RecurringEdit],
   ["/search", Search], ["/settings", Settings], ["/settings/categories", Categories], ["/stats", Stats], ["/tx/:id", Tx],

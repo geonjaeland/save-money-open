@@ -496,6 +496,17 @@ a.cell:active, button.cell:active { background: var(--tint-soft); }
 .hints button { display: block; width: 100%; min-height: 44px; padding: 8px 16px; text-align: right; font-size: 15px; color: var(--tint); background: none; border: 0; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hints button + button { border-top: 0.5px solid var(--sep); }
 
+/* 카드 내역 붙여넣기 */
+.import-row { margin-bottom: 12px; }
+.import-row .field { min-height: 46px; }
+.import-row input[type="checkbox"] { flex: none; width: 22px; height: 22px; appearance: auto; accent-color: var(--tint); }
+.import-row .memo { flex: 1; min-width: 0; text-align: left; font-weight: 700; }
+.import-row .amount { flex: none; width: 104px; color: var(--red); }
+.import-row input[type="date"] { flex: none; width: 156px; justify-content: flex-start; text-align: left; }
+.import-row select { min-width: 0; }
+.import-row[data-off] .memo, .import-row[data-off] .amount, .import-row[data-off] .field + .field { opacity: 0.45; }
+.import-row .note { margin: 0; padding: 8px 16px; font-size: 13px; color: var(--label-2); }
+
 /* 체험판 안내 줄 */
 .demo-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; margin: 0 0 16px; padding: 10px 14px; border-radius: 14px; background: #ffe9ef; color: #4a3040; font-size: 13.5px; line-height: 1.5; word-break: keep-all; }
 .demo-bar a { color: #a33a5d; font-weight: 800; text-decoration: underline; }
