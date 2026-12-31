@@ -3,13 +3,16 @@ import { requireHousehold } from "@/lib/household";
 import { todayKST } from "@/lib/format";
 import { loadCategories } from "@/lib/categories";
 import { loadAccountsLite } from "@/lib/data";
+import { loadMemos } from "@/lib/memos";
 import PageHeader from "@/components/page-header";
 import TransactionForm from "./transaction-form";
 
 export default async function NewTransactionPage({ searchParams }: { searchParams: Promise<{ type?: string }> }) {
   const { type } = await searchParams;
   const { supabase, householdId } = await requireHousehold();
-  const [tree, accounts] = await Promise.all([loadCategories(supabase, householdId), loadAccountsLite(supabase, householdId)]);
+  const [tree, accounts, memos] = await Promise.all([
+    loadCategories(supabase, householdId), loadAccountsLite(supabase, householdId), loadMemos(supabase, householdId),
+  ]);
   const active = accounts.filter((a) => !a.archived_at);
 
   return (
@@ -24,6 +27,7 @@ export default async function NewTransactionPage({ searchParams }: { searchParam
           categories={tree.all}
           accounts={accounts}
           today={todayKST()}
+          memos={memos}
           defaultType={type === "income" || type === "transfer" ? type : "expense"}
         />
       )}

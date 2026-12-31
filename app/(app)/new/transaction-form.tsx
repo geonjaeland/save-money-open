@@ -6,6 +6,7 @@ import { saveTransaction, deleteTransaction, type FormState } from "./actions";
 import { commaDigits } from "@/lib/format";
 import type { Category } from "@/lib/categories";
 import { CategoryPicker, AccountOptions, type AccountOption } from "@/components/pickers";
+import { matchMemos } from "@/lib/memos";
 import { useFormGuard, filled, hasAmount } from "@/components/form-guard";
 
 type TxType = "expense" | "income" | "transfer";
@@ -28,12 +29,14 @@ export default function TransactionForm({
   categories,
   accounts,
   today,
+  memos,
   initial,
   defaultType,
 }: {
   categories: Category[];
   accounts: AccountOption[];
   today: string;
+  memos: string[]; // 예전에 적은 메모 (자동완성)
   initial?: InitialTx;
   defaultType?: TxType;
 }) {
@@ -46,6 +49,10 @@ export default function TransactionForm({
   const usable = accounts.filter((a) => !a.archived_at || a.id === initial?.account_id || a.id === initial?.to_account_id);
   const [accountId, setAccountId] = useState(initial?.account_id ?? usable[0]?.id ?? "");
   const [toAccountId, setToAccountId] = useState(initial?.to_account_id ?? "");
+
+  const [memo, setMemo] = useState(initial?.memo ?? "");
+  const [typing, setTyping] = useState(false); // 메모를 적는 중에만 추천을 보여 줌
+  const hints = typing ? matchMemos(memos, memo) : [];
 
   // 새로 입력할 때만: 마지막에 쓴 결제수단 기억하기
   useEffect(() => {
@@ -147,8 +154,15 @@ export default function TransactionForm({
         </div>
         <div className="field">
           <label htmlFor="memo">메모</label>
-          <input id="memo" name="memo" placeholder="예: 이마트 장보기" defaultValue={initial?.memo ?? ""} maxLength={200} />
+          <input id="memo" name="memo" placeholder="예: 이마트 장보기" autoComplete="off" value={memo} onChange={(e) => { setMemo(e.target.value); setTyping(true); }} maxLength={200} />
         </div>
+        {hints.length > 0 && (
+          <div className="hints" role="group" aria-label="예전에 적은 메모">
+            {hints.map((m) => (
+              <button key={m} type="button" onClick={() => { setMemo(m); setTyping(false); }}>{m}</button>
+            ))}
+          </div>
+        )}
       </div>
 
       {guard.notice}

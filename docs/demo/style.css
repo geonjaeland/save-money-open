@@ -492,6 +492,10 @@ a.cell:active, button.cell:active { background: var(--tint-soft); }
 .field.check small { display: block; }
 .field.check input { flex: none; width: 22px; height: 22px; appearance: auto; accent-color: var(--tint); }
 
+/* 메모 자동완성 */
+.hints button { display: block; width: 100%; min-height: 44px; padding: 8px 16px; text-align: right; font-size: 15px; color: var(--tint); background: none; border: 0; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hints button + button { border-top: 0.5px solid var(--sep); }
+
 /* 체험판 안내 줄 */
 .demo-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; margin: 0 0 16px; padding: 10px 14px; border-radius: 14px; background: #ffe9ef; color: #4a3040; font-size: 13.5px; line-height: 1.5; word-break: keep-all; }
 .demo-bar a { color: #a33a5d; font-weight: 800; text-decoration: underline; }
