@@ -63,12 +63,13 @@ export async function saveTransaction(_prev: FormState, formData: FormData): Pro
   redirect(`/history?month=${date.slice(0, 7)}`);
 }
 
-// 내역 삭제
-export async function deleteTransaction(id: string, month: string): Promise<{ error?: string }> {
+// 내역 삭제 (stay: 목록에서 지울 때는 보던 화면에 그대로)
+export async function deleteTransaction(id: string, month: string, stay = false): Promise<{ error?: string }> {
   if (!UUID.test(id)) return { error: "잘못된 요청이에요." };
   const { supabase, householdId } = await requireHousehold();
   const { error } = await supabase.from("transactions").delete().eq("id", id).eq("household_id", householdId);
   if (error) return { error: error.message };
   refresh();
+  if (stay) return {};
   redirect(/^\d{4}-\d{2}$/.test(month) ? `/history?month=${month}` : "/history");
 }

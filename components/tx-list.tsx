@@ -1,11 +1,11 @@
 // 내역 목록 (날짜별로 묶어서 보여줌)
 import { soft, tintBg } from "@/lib/colors";
-import Link from "next/link";
 import type { Tx } from "@/lib/data";
 import type { CategoryTree } from "@/lib/categories";
 import { dayLabel } from "@/lib/format";
 import { delta, type Flow } from "@/lib/running";
 import { IconRepeat } from "./icons";
+import SwipeRow from "./swipe-row";
 
 export default function TxList({
   txs,
@@ -73,7 +73,7 @@ function TxRow({ t, tree, accountName, memberName, showDate, flow }: {
   const after = flow?.after.get(t.id);
 
   return (
-    <Link href={`/tx/${t.id}`} className="cell">
+    <SwipeRow id={t.id} month={t.date.slice(0, 7)} label={`${title} ${t.amount.toLocaleString("ko-KR")}원`}>
       <span className="ico" style={{ background: tintBg(color) }}>{icon}</span>
       <div className="cell-main">
         <div className="cell-title">
@@ -90,6 +90,6 @@ function TxRow({ t, tree, accountName, memberName, showDate, flow }: {
         {sign}{t.amount.toLocaleString("ko-KR")}
         {after !== undefined && <div className="cell-sub">잔액 {after.toLocaleString("ko-KR")}</div>}
       </span>
-    </Link>
+    </SwipeRow>
   );
 }

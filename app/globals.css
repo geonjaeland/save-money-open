@@ -506,3 +506,13 @@ a.cell:active, button.cell:active { background: var(--tint-soft); }
 .import-row select { min-width: 0; }
 .import-row[data-off] .memo, .import-row[data-off] .amount, .import-row[data-off] .field + .field { opacity: 0.45; }
 .import-row .note { margin: 0; padding: 8px 16px; font-size: 13px; color: var(--label-2); }
+
+/* 내역을 왼쪽으로 밀면 나오는 수정·삭제 */
+.swipe { display: flex; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.swipe::-webkit-scrollbar { display: none; }
+.swipe > .cell { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; }
+.swipe-actions { flex: none; display: flex; scroll-snap-align: end; }
+.swipe-actions > * { display: grid; place-items: center; width: 72px; border: 0; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+.swipe-actions > a { background: rgba(91, 141, 239, 0.14); color: #2f5fc4; }
+.swipe-actions > button { background: rgba(232, 84, 108, 0.14); color: #c22f47; }
+.swipe.busy { opacity: 0.5; }
