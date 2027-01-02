@@ -48,7 +48,7 @@ export default function PageHeader({
       <header className="page-header">
         <div>
           {sub && <div className="sub">{sub}</div>}
-          <h1>{title}</h1>
+          <h1 className={title.length > 9 ? "long" : undefined}>{title}</h1>
         </div>
         <div className="header-actions">
           {children}
